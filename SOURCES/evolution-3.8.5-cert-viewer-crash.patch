@@ -1,0 +1,12 @@
+diff -up evolution-3.8.5/smime/gui/certificate-viewer.c.cert-viewer-crash evolution-3.8.5/smime/gui/certificate-viewer.c
+--- evolution-3.8.5/smime/gui/certificate-viewer.c.cert-viewer-crash	2013-07-23 14:52:23.000000000 +0200
++++ evolution-3.8.5/smime/gui/certificate-viewer.c	2013-08-12 09:19:29.826358628 +0200
+@@ -538,7 +538,7 @@ get_window_title (CERTCertificate *cert)
+ 		return title;
+ 	}
+ 
+-	return cert->subjectName;
++	return g_strdup (cert->subjectName);
+ }
+ 
+ GtkWidget *
