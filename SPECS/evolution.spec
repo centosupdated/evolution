@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.8.5
-Release: 9%{?dist}
+Release: 21%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -65,6 +65,36 @@ Patch06: evolution-3.8.5-signature-bar-text-color.patch
 
 # RH bug #1026776
 Patch07: evolution-3.8.5-copy-move-recurrences.patch
+
+# RH bug #1028428
+Patch08: evolution-3.8.5-contacts-other-address.patch
+
+# RH bug #1038509
+Patch09: evolution-3.8.5-edatetime-time-format.patch
+
+# RH bug #1030326
+Patch10: evolution-3.8.5-translations.patch
+
+# RH bug #972595
+Patch11: evolution-3.8.5-crash-pine-import.patch
+
+# RH bug #976483
+Patch12: evolution-3.8.5-crash-attachment-add-remove.patch
+
+# RH bug #1059559
+Patch13: evolution-3.8.5-redundant-folder-save.patch
+
+# RH bug #1066051
+Patch14: evolution-3.8.5-alarm-notify-snooze-use-after-free.patch
+
+# RH bug #1066113
+Patch15: evolution-3.8.5-smime-card-token-prompt.patch
+
+# RH bug #1064288
+Patch16: evolution-3.8.5-comp-editor-missing-icon.patch
+
+# RH bug #1083584
+Patch17: evolution-3.8.5-disconnect-on-network-outage.patch
 
 ## Dependencies ###
 
@@ -220,6 +250,16 @@ This package contains the plugin to import Microsoft Personal Storage Table
 %patch05 -p1 -b .webview-wrap-anchors
 %patch06 -p1 -b .signature-bar-text-color
 %patch07 -p1 -b .copy-move-recurrences
+%patch08 -p1 -b .contacts-other-address
+%patch09 -p1 -b .edatetime-time-format
+%patch10 -p1 -b .translations
+%patch11 -p1 -b .crash-pine-import
+%patch12 -p1 -b .crash-attachment-add-remove
+%patch13 -p1 -b .redundant-folder-save
+%patch14 -p1 -b .alarm-notify-snooze-use-after-free
+%patch15 -p1 -b .smime-card-token-prompt
+%patch16 -p1 -b .comp-editor-missing-icon
+%patch17 -p1 -b .disconnect-on-network-outage
 
 mkdir -p krb5-fakeprefix/include
 mkdir -p krb5-fakeprefix/lib
@@ -252,7 +292,7 @@ if ! pkg-config --exists nss; then
 fi
 
 CPPFLAGS="-I%{_includedir}/et"; export CPPFLAGS
-CFLAGS="$RPM_OPT_FLAGS -fPIC -DLDAP_DEPRECATED -I%{_includedir}/et -Wno-sign-compare"; export CFLAGS
+CFLAGS="$RPM_OPT_FLAGS -fPIC -DLDAP_DEPRECATED -I%{_includedir}/et -Wno-sign-compare -Wno-deprecated-declarations"; export CFLAGS
 
 # Regenerate configure to pick up configure.ac changes
 aclocal -I m4
@@ -547,6 +587,43 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Mon Apr 07 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-21
+- Add patch for RH bug #1083584 (Disconnect stores on network outage)
+
+* Thu Feb 27 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-20
+- Add patch for RH bug #1064288 (Missing icon for 'Save and Close')
+
+* Thu Feb 20 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-19
+- Add patch for RH bug #1066113 (Show user name in smartcard pin prompt)
+
+* Tue Feb 18 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-18
+- Add patch for RH bug #1066051 (Use-after-free on a reminder snooze)
+
+* Thu Jan 30 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-17
+- Add patch for RH bug #1059559 (Avoid duplicate folder change save on quit)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.5-16
+- Mass rebuild 2014-01-24
+
+* Thu Jan 23 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-15
+- Add patch for RH bug #972595 (Crash after pine import)
+- Add patch for RH bug #976483 (Crash on attachment add or remove)
+
+* Thu Jan 16 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-14
+- Add patch for RH bug #1030326 (Updated translations)
+
+* Tue Jan 14 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-13
+- Add patch for RH bug #1038509 (Correct time format in appointment editor)
+
+* Mon Jan 13 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-12
+- Add patch for RH bug #1028428 (Preview "Other address" in Contacts view)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.5-11
+- Mass rebuild 2013-12-27
+
+* Wed Nov 13 2013 Milan Crha <mcrha@redhat.com> - 3.8.5-10
+- Update patch to hide help related widgets when evolution-help is not installed
+
 * Tue Nov 05 2013 Milan Crha <mcrha@redhat.com> - 3.8.5-9
 - Update patch for RH bug #1026776 (Fix issues found by Coverity Scan introduced by this patch)
 
