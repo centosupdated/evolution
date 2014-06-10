@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.8.5
-Release: 21%{?dist}
+Release: 22%{?dist}.1
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -95,6 +95,18 @@ Patch16: evolution-3.8.5-comp-editor-missing-icon.patch
 
 # RH bug #1083584
 Patch17: evolution-3.8.5-disconnect-on-network-outage.patch
+
+# RH bug #1097268
+Patch18: evolution-3.8.5-auto-mark-as-seen.patch
+
+# RH bug #1097269
+Patch19: evolution-3.8.5-memory-leaks.patch
+
+# RH bug #1097270
+Patch20: evolution-3.8.5-mail-browser-filtered.patch
+
+# RH bug #1097271
+Patch21: evolution-3.8.5-labels-gsettings-busy-loop.patch
 
 ## Dependencies ###
 
@@ -260,6 +272,10 @@ This package contains the plugin to import Microsoft Personal Storage Table
 %patch15 -p1 -b .smime-card-token-prompt
 %patch16 -p1 -b .comp-editor-missing-icon
 %patch17 -p1 -b .disconnect-on-network-outage
+%patch18 -p1 -b .auto-mark-as-seen
+%patch19 -p1 -b .memory-leaks
+%patch20 -p1 -b .mail-browser-filtered
+%patch21 -p1 -b .labels-gsettings-busy-loop
 
 mkdir -p krb5-fakeprefix/include
 mkdir -p krb5-fakeprefix/lib
@@ -587,6 +603,18 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Thu Jun 05 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-22.1
+- Update patch for RH bug #1097271 (Labels GSettings busy loop)
+
+* Wed May 28 2014 Lubos Kocman <lkocman@redhat.com> - 3.8.5-22
+- Resolves: #1092926 (rebuild due incorrect dist)
+
+* Tue May 13 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-21.1
+- Add patch for RH bug #1097268 (Auto-mark as seen sometimes doesn't work)
+- Add patch for RH bug #1097269 (Fix various memory leaks)
+- Add patch for RH bug #1097270 (Filtered message not opened in a separate window)
+- Add patch for RH bug #1097271 (Labels GSettings busy loop)
+
 * Mon Apr 07 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-21
 - Add patch for RH bug #1083584 (Disconnect stores on network outage)
 
