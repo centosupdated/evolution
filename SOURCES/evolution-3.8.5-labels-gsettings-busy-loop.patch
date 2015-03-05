@@ -2248,18 +2248,6 @@ diff -up evolution-3.8.5/modules/calendar/e-task-shell-view-private.c.labels-gse
  		shell_settings, "notify::cal-hide-completed-tasks-value",
  		G_CALLBACK (task_shell_view_schedule_process_completed_tasks),
  		task_shell_view, G_CONNECT_SWAPPED);
-diff -up evolution-3.8.5/modules/composer-autosave/e-composer-autosave.c.labels-gsettings-busy-loop evolution-3.8.5/modules/composer-autosave/e-composer-autosave.c
---- evolution-3.8.5/modules/composer-autosave/e-composer-autosave.c.labels-gsettings-busy-loop	2013-07-23 14:51:41.000000000 +0200
-+++ evolution-3.8.5/modules/composer-autosave/e-composer-autosave.c	2014-06-05 12:50:44.152250431 +0200
-@@ -191,7 +191,7 @@ composer_autosave_constructed (GObject *
- 
- 	extensible = e_extension_get_extensible (E_EXTENSION (object));
- 
--	g_signal_connect_swapped (
-+	e_signal_connect_notify_swapped (
- 		extensible, "notify::changed",
- 		G_CALLBACK (composer_autosave_changed_cb), object);
- }
 diff -up evolution-3.8.5/modules/mail/e-mail-shell-view-private.c.labels-gsettings-busy-loop evolution-3.8.5/modules/mail/e-mail-shell-view-private.c
 --- evolution-3.8.5/modules/mail/e-mail-shell-view-private.c.labels-gsettings-busy-loop	2014-06-05 12:50:43.868252492 +0200
 +++ evolution-3.8.5/modules/mail/e-mail-shell-view-private.c	2014-06-05 12:50:44.153250423 +0200

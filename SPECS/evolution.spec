@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.8.5
-Release: 22%{?dist}.1
+Release: 31%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -96,17 +96,62 @@ Patch16: evolution-3.8.5-comp-editor-missing-icon.patch
 # RH bug #1083584
 Patch17: evolution-3.8.5-disconnect-on-network-outage.patch
 
-# RH bug #1097268
+# RH bug #1070764
 Patch18: evolution-3.8.5-auto-mark-as-seen.patch
 
-# RH bug #1097269
+# RH bug #1084414
 Patch19: evolution-3.8.5-memory-leaks.patch
 
-# RH bug #1097270
+# RH bug #1090629
 Patch20: evolution-3.8.5-mail-browser-filtered.patch
 
-# RH bug #1097271
+# RH bug #1091882
 Patch21: evolution-3.8.5-labels-gsettings-busy-loop.patch
+
+# RH bug #1098358
+Patch22: evolution-3.8.5-formatter-in-main.patch
+
+# RH bug #1113177
+Patch23: evolution-3.8.5-reply-with-selection.patch
+
+# RH bug #1123136
+Patch24: evolution-3.8.5-crash-mail-header-show.patch
+
+# RH bug #1118996
+Patch25: evolution-3.8.5-crash-customize-mail-view.patch
+
+# RH bug #1116938
+Patch26: evolution-3.8.5-smtp-mail-account-dialog-ui-update.patch
+
+# RH bug #1110370
+Patch27: evolution-3.8.5-calendar-tooltip-hide.patch
+
+# RH bug #1075109
+Patch28: evolution-3.8.5-caret-mode-to-body-navigation.patch
+
+# RH bug #1070850
+Patch29: evolution-3.8.5-ewebview-limit-zoom.patch
+
+# RH bug #1103823
+Patch30: evolution-3.8.5-crash-mail-migration.patch
+
+# RH bug #1033263
+Patch31: evolution-3.8.5-contact-duplicate-auto-expand.patch
+
+# RH bug #1070833
+Patch32: evolution-3.8.5-message-list-select-with-collapsed-threads.patch
+
+# RH bug #1122645
+Patch33: evolution-3.8.5-weather-calendar.patch
+
+# RH bug #1166665
+Patch34: evolution-3.8.5-evolution-convert-add-trailing-slash.patch
+
+# RH bug #1002188
+Patch35: evolution-3.8.5-restore-restarts-processes.patch
+
+# RH bug #1170671
+Patch36: evolution-3.8.5-cal-source-remove.patch
 
 ## Dependencies ###
 
@@ -122,7 +167,7 @@ BuildRequires: automake >= 1.9
 BuildRequires: cairo-gobject-devel
 BuildRequires: clutter-gtk-devel >= %{clutter_gtk_version}
 BuildRequires: desktop-file-utils
-BuildRequires: evolution-data-server-devel >= %{version}
+BuildRequires: evolution-data-server-devel >= 3.8.5-28
 BuildRequires: gettext
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gnome-common
@@ -276,6 +321,21 @@ This package contains the plugin to import Microsoft Personal Storage Table
 %patch19 -p1 -b .memory-leaks
 %patch20 -p1 -b .mail-browser-filtered
 %patch21 -p1 -b .labels-gsettings-busy-loop
+%patch22 -p1 -b .formatter-in-main
+%patch23 -p1 -b .reply-with-selection
+%patch24 -p1 -b .crash-mail-header-show
+%patch25 -p1 -b .crash-customize-mail-view
+%patch26 -p1 -b .smtp-mail-account-dialog-ui-update
+%patch27 -p1 -b .calendar-tooltip-hide
+%patch28 -p1 -b .caret-mode-to-body-navigation
+%patch29 -p1 -b .ewebview-limit-zoom
+%patch30 -p1 -b .crash-mail-migration
+%patch31 -p1 -b .contact-duplicate-auto-expand
+%patch32 -p1 -b .message-list-select-with-collapsed-threads
+%patch33 -p1 -b .weather-calendar
+%patch34 -p1 -b .evolution-convert-add-trailing-slash
+%patch35 -p1 -b .restore-restarts-processes
+%patch36 -p1 -b .cal-source-remove
 
 mkdir -p krb5-fakeprefix/include
 mkdir -p krb5-fakeprefix/lib
@@ -603,17 +663,49 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
-* Thu Jun 05 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-22.1
-- Update patch for RH bug #1097271 (Labels GSettings busy loop)
+* Mon Dec 08 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-31
+- Add patch for RH bug #1002188 (Restart background processes after restore)
+- Add patch for RH bug #1170671 (Remove calendar events on its delete)
 
-* Wed May 28 2014 Lubos Kocman <lkocman@redhat.com> - 3.8.5-22
-- Resolves: #1092926 (rebuild due incorrect dist)
+* Mon Dec 01 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-30
+- Update patch for RH bug #1070850 (Correct EMailReader to use EWebView functions)
 
-* Tue May 13 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-21.1
-- Add patch for RH bug #1097268 (Auto-mark as seen sometimes doesn't work)
-- Add patch for RH bug #1097269 (Fix various memory leaks)
-- Add patch for RH bug #1097270 (Filtered message not opened in a separate window)
-- Add patch for RH bug #1097271 (Labels GSettings busy loop)
+* Thu Nov 27 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-29
+- Add patch for RH bug #1166665 (Correct path in evolution.convert)
+- Update patch for RH bug #1070850 (Increase lower zoom limit)
+
+* Thu Nov 06 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-28
+- Update patch for RH bug #1091882 (Fix regression of a message composer autosave)
+
+* Wed Oct 08 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-27
+- Add patch for RH bug #1122645 (Weather calendar doesn't work)
+
+* Mon Aug 25 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-26
+- Add patch for RH bug #1123136 (Crash when selecting mail header to show)
+- Add patch for RH bug #1118996 (Crash when customize mail view)
+- Add patch for RH bug #1116938 (Correct SMTP mail account editor UI update)
+- Add patch for RH bug #1110370 (Calendar view tooltip doesn't go away)
+- Add patch for RH bug #1075109 (Correct caret mode navigation to message body)
+- Add patch for RH bug #1070850 (Limit zoom value for previews)
+- Add patch for RH bug #1103823 (Crash after migration to maildir)
+- Add patch for RH bug #1033263 (Contact duplicate dialog auto expands indefinitely)
+- Add patch for RH bug #1070833 (Correct message list selection with collapsed threads)
+
+* Wed Jul 23 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-25
+- Add patch for RH bug #1098358 (Run mail formatter in the main thread)
+- Add patch for RH bug #1113177 (Reply with selection can lose white-spaces)
+
+* Thu Jun 05 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-24
+- Update patch for RH bug #1091882 (Labels GSettings busy loop)
+
+* Wed May 28 2014 Lubos Kocman <lkocman@redhat.com> - 3.8.5-23
+- Resolves: #1100332 (bump release against 0day)
+
+* Tue May 13 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-22
+- Add patch for RH bug #1070764 (Auto-mark as seen sometimes doesn't work)
+- Add patch for RH bug #1084414 (Fix various memory leaks)
+- Add patch for RH bug #1090629 (Filtered message not opened in a separate window)
+- Add patch for RH bug #1091882 (Labels GSettings busy loop)
 
 * Mon Apr 07 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-21
 - Add patch for RH bug #1083584 (Disconnect stores on network outage)
