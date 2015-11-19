@@ -1,43 +1,42 @@
 %global _changelog_trimtime %(date +%s -d "1 year ago")
 
-%define glib2_version 2.34.0
+%define glib2_version 2.36.0
 %define gtk3_version 3.4.0
-%define gtkhtml_version 4.6.6
+%define gtkhtml_version 4.8.5
 %define gnome_desktop_version 2.91.3
 %define gnome_doc_utils_version 0.8.0
-%define gnome_icon_theme_version 2.30.2.1
 %define intltool_version 0.35.5
-%define libgdata_version 0.10.0
+%define libgdata_version 0.17.1
 %define libgweather_version 3.5.0
 %define libsoup_version 2.40.3
-%define clutter_gtk_version 0.10
 %define webkit_version 1.8.0
 
-%define evo_base_version 3.8
+%define evo_base_version 3.12
 
 %define last_anjal_version 0.3.2-3
 %define last_libgal2_version 2:2.5.3-2
 %define last_evo_nm_version 3.5.0
 
-%define inline_audio_support 1
 %define ldap_support 1
 %define libnotify_support 1
 %define libpst_support 1
-%define krb5_support 1
+
+# Coverity scan can override this to 0, to skip checking in gtk-doc generated code
+%{!?with_docs: %define with_docs 1}
 
 %define evo_plugin_dir %{_libdir}/evolution/%{evo_base_version}/plugins
 
 ### Abstract ###
 
 Name: evolution
-Version: 3.8.5
-Release: 31%{?dist}
+Version: 3.12.11
+Release: 15%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
-URL: http://projects.gnome.org/evolution/
+URL: https://wiki.gnome.org/Apps/Evolution
 BuildRoot: %(mktemp -ud %{_tmppath}/%{name}-%{version}-%{release}-XXXXXX)
-Source: http://download.gnome.org/sources/%{name}/3.8/%{name}-%{version}.tar.xz
+Source: http://download.gnome.org/sources/%{name}/3.12/%{name}-%{version}.tar.xz
 
 Obsoletes: anjal <= %{last_anjal_version}
 Obsoletes: libgal2 <= %{last_libgal2_version}
@@ -45,176 +44,117 @@ Obsoletes: evolution-NetworkManager < %{last_evo_nm_version}
 
 ### Patches ###
 
-# bad hack
-Patch01: evolution-1.4.4-ldap-x86_64-hack.patch
-
 # RH bug #589555
-Patch02: evolution-2.30.1-help-contents.patch
+Patch01: evolution-2.30.1-help-contents.patch
 
-# RH bug #995516
-Patch03: evolution-3.8.5-cert-viewer-crash.patch
+Patch02: evolution-3.12.5-drop-icon-theme-dep.patch
+Patch03: evolution-3.12.11-misc-after-rebase-changes.patch
 
-# RH bug #948321
-Patch04: evolution-3.8.5-custom-msg-in-reminder.patch
+# RH bug #1211583
+Patch04: evolution-3.12.11-remove-skip-lookup-button.patch
 
-# RH bug #864904
-Patch05: evolution-3.8.5-webview-wrap-anchors.patch
+# RH bug #1204357
+Patch05: evolution-3.12.11-best-auth-method-suggest.patch
 
-# RH bug #965696
-Patch06: evolution-3.8.5-signature-bar-text-color.patch
+# RH bug #1070842
+Patch06: evolution-3.12.11-svg-images-in-mail.patch
 
-# RH bug #1026776
-Patch07: evolution-3.8.5-copy-move-recurrences.patch
+# RH bug #1221523
+Patch07: evolution-3.12.11-translations.patch
 
-# RH bug #1028428
-Patch08: evolution-3.8.5-contacts-other-address.patch
+# Coverity Scan issues
+Patch08: evolution-3.12.11-coverity-scan.patch
 
-# RH bug #1038509
-Patch09: evolution-3.8.5-edatetime-time-format.patch
+# RH bug #1214659
+Patch09: evolution-3.12.11-crash-composer-gallery.patch
 
-# RH bug #1030326
-Patch10: evolution-3.8.5-translations.patch
+# RH bug #1224758
+Patch10: evolution-3.12.11-parse-attachments-on-demand.patch
 
-# RH bug #972595
-Patch11: evolution-3.8.5-crash-pine-import.patch
+# RH bug #1226925
+Patch11: evolution-3.12.11-client-cache-stuck.patch
 
-# RH bug #976483
-Patch12: evolution-3.8.5-crash-attachment-add-remove.patch
+# RH bug #1177344
+Patch12: evolution-3.12.11-calendar-event-time-font.patch
 
-# RH bug #1059559
-Patch13: evolution-3.8.5-redundant-folder-save.patch
+# RH bug #1228699
+Patch13: evolution-3.12.11-contacts-drag-drop-vcard.patch
 
-# RH bug #1066051
-Patch14: evolution-3.8.5-alarm-notify-snooze-use-after-free.patch
+# RH bug #1231196
+Patch14: evolution-3.12.11-calendar-tooltip-date-format.patch
 
-# RH bug #1066113
-Patch15: evolution-3.8.5-smime-card-token-prompt.patch
+# RH bug #1231201
+Patch15: evolution-3.12.11-calendar-visualize-itip-state.patch
 
-# RH bug #1064288
-Patch16: evolution-3.8.5-comp-editor-missing-icon.patch
+# RH bug #1246511
+Patch16: evolution-3.12.11-buffer-tagger-char-offset.patch
 
-# RH bug #1083584
-Patch17: evolution-3.8.5-disconnect-on-network-outage.patch
+# RH bug #1251846
+Patch17: evolution-3.12.11-spell-entry-preedit.patch
 
-# RH bug #1070764
-Patch18: evolution-3.8.5-auto-mark-as-seen.patch
-
-# RH bug #1084414
-Patch19: evolution-3.8.5-memory-leaks.patch
-
-# RH bug #1090629
-Patch20: evolution-3.8.5-mail-browser-filtered.patch
-
-# RH bug #1091882
-Patch21: evolution-3.8.5-labels-gsettings-busy-loop.patch
-
-# RH bug #1098358
-Patch22: evolution-3.8.5-formatter-in-main.patch
-
-# RH bug #1113177
-Patch23: evolution-3.8.5-reply-with-selection.patch
-
-# RH bug #1123136
-Patch24: evolution-3.8.5-crash-mail-header-show.patch
-
-# RH bug #1118996
-Patch25: evolution-3.8.5-crash-customize-mail-view.patch
-
-# RH bug #1116938
-Patch26: evolution-3.8.5-smtp-mail-account-dialog-ui-update.patch
-
-# RH bug #1110370
-Patch27: evolution-3.8.5-calendar-tooltip-hide.patch
-
-# RH bug #1075109
-Patch28: evolution-3.8.5-caret-mode-to-body-navigation.patch
-
-# RH bug #1070850
-Patch29: evolution-3.8.5-ewebview-limit-zoom.patch
-
-# RH bug #1103823
-Patch30: evolution-3.8.5-crash-mail-migration.patch
-
-# RH bug #1033263
-Patch31: evolution-3.8.5-contact-duplicate-auto-expand.patch
-
-# RH bug #1070833
-Patch32: evolution-3.8.5-message-list-select-with-collapsed-threads.patch
-
-# RH bug #1122645
-Patch33: evolution-3.8.5-weather-calendar.patch
-
-# RH bug #1166665
-Patch34: evolution-3.8.5-evolution-convert-add-trailing-slash.patch
-
-# RH bug #1002188
-Patch35: evolution-3.8.5-restore-restarts-processes.patch
-
-# RH bug #1170671
-Patch36: evolution-3.8.5-cal-source-remove.patch
+# RH bug #1252792
+Patch18: evolution-3.12.11-crash-in-ect-dispose.patch
 
 ## Dependencies ###
 
-Requires: gnome-icon-theme >= %{gnome_icon_theme_version}
 Requires: gvfs
+Requires: gtkspell3
 Requires: highlight
 
 ### Build Dependencies ###
 
-BuildRequires: atk-devel
 BuildRequires: autoconf >= 2.59
 BuildRequires: automake >= 1.9
-BuildRequires: cairo-gobject-devel
-BuildRequires: clutter-gtk-devel >= %{clutter_gtk_version}
 BuildRequires: desktop-file-utils
-BuildRequires: evolution-data-server-devel >= 3.8.5-28
 BuildRequires: gettext
-BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: gnome-common
-BuildRequires: gnome-desktop3-devel >= %{gnome_desktop_version}
 BuildRequires: gnome-doc-utils >= %{gnome_doc_utils_version}
-BuildRequires: gnome-online-accounts
-BuildRequires: gnutls-devel
 BuildRequires: gtk-doc
-BuildRequires: gtk3-devel >= %{gtk3_version}
-BuildRequires: gtkhtml3-devel >= %{gtkhtml_version}
 BuildRequires: highlight
 BuildRequires: intltool >= %{intltool_version}
 BuildRequires: itstool
-BuildRequires: libcanberra-devel
-BuildRequires: libgdata-devel >= %{libgdata_version}
-BuildRequires: libgweather-devel >= %{libgweather_version}
-BuildRequires: libpst-devel
-BuildRequires: libsoup-devel >= %{libsoup_version}
 BuildRequires: libtool >= 1.5
-BuildRequires: libxml2-devel
-BuildRequires: nspr-devel
-BuildRequires: nss-devel
 BuildRequires: pkgconfig
-BuildRequires: webkitgtk3-devel >= %{webkit_version}
 BuildRequires: yelp-tools
 
-%if %{inline_audio_support}
-BuildRequires: gstreamer1-devel
-%endif
+BuildRequires: pkgconfig(atk)
+BuildRequires: pkgconfig(cairo-gobject)
+BuildRequires: pkgconfig(camel-1.2) >= %{version}
+BuildRequires: pkgconfig(gail-3.0) >= %{gtk3_version}
+BuildRequires: pkgconfig(gcr-3)
+BuildRequires: pkgconfig(gdk-pixbuf-2.0)
+BuildRequires: pkgconfig(gio-2.0) >= %{glib2_version}
+BuildRequires: pkgconfig(gmodule-2.0) >= %{glib2_version}
+BuildRequires: pkgconfig(gnome-desktop-3.0) >= %{gnome_desktop_version}
+BuildRequires: pkgconfig(gsettings-desktop-schemas)
+BuildRequires: pkgconfig(gtk+-3.0) >= %{gtk3_version}
+BuildRequires: pkgconfig(gtkhtml-editor-4.0) >= %{gtkhtml_version}
+BuildRequires: pkgconfig(gtkspell3-3.0)
+BuildRequires: pkgconfig(gweather-3.0) >= %{libgweather_version}
+BuildRequires: pkgconfig(libcanberra-gtk3)
+BuildRequires: pkgconfig(libebackend-1.2) >= %{version}
+BuildRequires: pkgconfig(libebook-1.2) >= %{version}
+BuildRequires: pkgconfig(libecal-1.2) >= %{version}
+BuildRequires: pkgconfig(libedataserver-1.2) >= %{version}
+BuildRequires: pkgconfig(libgdata) >= %{libgdata_version}
+BuildRequires: pkgconfig(libgtkhtml-4.0) >= %{gtkhtml_version}
+BuildRequires: pkgconfig(libsoup-2.4) >= %{libsoup_version}
+BuildRequires: pkgconfig(libxml-2.0)
+BuildRequires: pkgconfig(nspr)
+BuildRequires: pkgconfig(nss)
+BuildRequires: pkgconfig(shared-mime-info)
+BuildRequires: pkgconfig(webkitgtk-3.0) >= %{webkit_version}
 
 %if %{ldap_support}
 BuildRequires: openldap-devel >= 2.0.11 
 %endif
 
-%if %{krb5_support} 
-BuildRequires: krb5-devel 
-# tweak for krb5 1.2 vs 1.3
-%define krb5dir /usr/kerberos
-#define krb5dir `pwd`/krb5-fakeprefix
-%endif
-
 %if %{libnotify_support}
-BuildRequires: libnotify-devel
+BuildRequires: pkgconfig(libnotify)
 %endif
 
 %if %{libpst_support}
-BuildRequires: libpst-devel
+BuildRequires: pkgconfig(libpst)
 %endif
 
 %description
@@ -227,14 +167,19 @@ personal information-management tool.
 Group: Development/Libraries
 Summary: Development files for building against %{name}
 Requires: %{name} = %{version}-%{release}
-Requires: evolution-data-server-devel >= %{version}
-Requires: gtk3-devel >= %{gtk3_version}
-Requires: gtkhtml3-devel >= %{gtkhtml_version}
-Requires: libgdata-devel >= %{libgdata_version}
-Requires: libgweather-devel >= %{libgweather_version}
-Requires: libsoup-devel >= %{libsoup_version}
-Requires: libxml2-devel
-Obsoletes: libgal2-devel <= %{last_libgal2_version}
+Requires: pkgconfig(camel-1.2) >= %{version}
+Requires: pkgconfig(gtk+-3.0) >= %{gtk3_version}
+Requires: pkgconfig(gtkhtml-editor-4.0) >= %{gtkhtml_version}
+Requires: pkgconfig(gtkspell3-3.0)
+Requires: pkgconfig(gweather-3.0) >= %{libgweather_version}
+Requires: pkgconfig(libebackend-1.2) >= %{version}
+Requires: pkgconfig(libebook-1.2) >= %{version}
+Requires: pkgconfig(libecal-1.2) >= %{version}
+Requires: pkgconfig(libedataserver-1.2) >= %{version}
+Requires: pkgconfig(libgdata) >= %{libgdata_version}
+Requires: pkgconfig(libgtkhtml-4.0) >= %{gtkhtml_version}
+Requires: pkgconfig(libsoup-2.4) >= %{libsoup_version}
+Requires: pkgconfig(libxml-2.0)
 
 %description devel
 Development files needed for building things which link against %{name}.
@@ -249,6 +194,7 @@ BuildArch: noarch
 %description devel-docs
 This package contains developer documentation for Evolution.
 
+%if %{with_docs}
 %package help
 Group: Applications/Productivity
 Summary: Help files for %{name}
@@ -258,6 +204,7 @@ BuildArch: noarch
 
 %description help
 This package contains user documentation for %{name}. 
+%endif
 
 %package bogofilter
 Group: Applications/Productivity
@@ -300,46 +247,24 @@ This package contains the plugin to import Microsoft Personal Storage Table
 
 %prep
 %setup -q -n evolution-%{version}
-%patch01 -p1 -b .ldaphack
-%patch02 -p1 -b .help-contents
-%patch03 -p1 -b .cert-viewer-crash
-%patch04 -p1 -b .custom-msg-in-reminder
-%patch05 -p1 -b .webview-wrap-anchors
-%patch06 -p1 -b .signature-bar-text-color
-%patch07 -p1 -b .copy-move-recurrences
-%patch08 -p1 -b .contacts-other-address
-%patch09 -p1 -b .edatetime-time-format
-%patch10 -p1 -b .translations
-%patch11 -p1 -b .crash-pine-import
-%patch12 -p1 -b .crash-attachment-add-remove
-%patch13 -p1 -b .redundant-folder-save
-%patch14 -p1 -b .alarm-notify-snooze-use-after-free
-%patch15 -p1 -b .smime-card-token-prompt
-%patch16 -p1 -b .comp-editor-missing-icon
-%patch17 -p1 -b .disconnect-on-network-outage
-%patch18 -p1 -b .auto-mark-as-seen
-%patch19 -p1 -b .memory-leaks
-%patch20 -p1 -b .mail-browser-filtered
-%patch21 -p1 -b .labels-gsettings-busy-loop
-%patch22 -p1 -b .formatter-in-main
-%patch23 -p1 -b .reply-with-selection
-%patch24 -p1 -b .crash-mail-header-show
-%patch25 -p1 -b .crash-customize-mail-view
-%patch26 -p1 -b .smtp-mail-account-dialog-ui-update
-%patch27 -p1 -b .calendar-tooltip-hide
-%patch28 -p1 -b .caret-mode-to-body-navigation
-%patch29 -p1 -b .ewebview-limit-zoom
-%patch30 -p1 -b .crash-mail-migration
-%patch31 -p1 -b .contact-duplicate-auto-expand
-%patch32 -p1 -b .message-list-select-with-collapsed-threads
-%patch33 -p1 -b .weather-calendar
-%patch34 -p1 -b .evolution-convert-add-trailing-slash
-%patch35 -p1 -b .restore-restarts-processes
-%patch36 -p1 -b .cal-source-remove
-
-mkdir -p krb5-fakeprefix/include
-mkdir -p krb5-fakeprefix/lib
-mkdir -p krb5-fakeprefix/%{_lib}
+%patch01 -p1 -b .help-contents
+%patch02 -p1 -b .drop-icon-theme-dep
+%patch03 -p1 -b .misc-after-rebase-changes
+%patch04 -p1 -b .remove-skip-lookup-button
+%patch05 -p1 -b .best-auth-method-suggest
+%patch06 -p1 -b .svg-images-in-mail
+%patch07 -p1 -b .translations
+%patch08 -p1 -b .coverity-scan
+%patch09 -p1 -b .crash-composer-gallery
+%patch10 -p1 -b .parse-attachments-on-demand
+%patch11 -p1 -b .client-cache-stuck
+%patch12 -p1 -b .calendar-event-time-font
+%patch13 -p1 -b .contacts-drag-drop-vcard
+%patch14 -p1 -b .calendar-tooltip-date-format
+%patch15 -p1 -b .calendar-visualize-itip-state
+%patch16 -p1 -b .buffer-tagger-char-offset
+%patch17 -p1 -b .spell-entry-preedit
+%patch18 -p1 -b .crash-in-ect-dispose
 
 # Remove the welcome email from Novell
 for inbox in mail/default/*/Inbox; do
@@ -354,18 +279,18 @@ done
 %define ldap_flags --without-openldap
 %endif
 
-%if %{krb5_support}
-%define krb5_flags --with-krb5=%{krb5dir}
-%else
-%define krb5_flags --without-krb5
-%endif
-
 %define ssl_flags --enable-nss=yes --enable-smime=yes
 
 if ! pkg-config --exists nss; then 
   echo "Unable to find suitable version of mozilla nss to use!"
   exit 1
 fi
+
+%if %{with_docs}
+%define gtkdoc_flags --enable-gtk-doc --with-help
+%else
+%define gtkdoc_flags --disable-gtk-doc --without-help
+%endif
 
 CPPFLAGS="-I%{_includedir}/et"; export CPPFLAGS
 CFLAGS="$RPM_OPT_FLAGS -fPIC -DLDAP_DEPRECATED -I%{_includedir}/et -Wno-sign-compare -Wno-deprecated-declarations"; export CFLAGS
@@ -380,12 +305,13 @@ autoconf
 
 %configure \
 	--disable-maintainer-mode \
-	--enable-gtk-doc \
 	--with-sub-version=" (%{version}-%{release})" \
-	%ldap_flags %krb5_flags %ssl_flags \
+	%ldap_flags %ssl_flags %gtkdoc_flags \
 	--enable-plugins=all
 export tagname=CC
 make %{?_smp_mflags} LIBTOOL=/usr/bin/libtool CFLAGS="$CFLAGS -fno-strict-aliasing"
+
+%if %{with_docs}
 
 # Strip unneeded translations from .mo files.
 # This reduces the RPM size by several megabytes.
@@ -416,6 +342,8 @@ for f in $helpdir/C/figures/*.png; do
   done
 done
 
+# %{with_docs}
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -430,15 +358,12 @@ find $RPM_BUILD_ROOT/%{_libdir}/evolution -name '*.la' -exec rm {} \;
 # remove statically built libraries:
 find $RPM_BUILD_ROOT/%{_libdir}/evolution -name '*.a' -exec rm {} \;
 
-# remove additional things we don't want
-%if ! %{inline_audio_support}
-%{__rm} -f $RPM_BUILD_ROOT%{_libdir}/evolution/%{evo_base_version}/modules/module-audio-inline.so
-%endif
-
 %find_lang evolution-%{evo_base_version} --all-name --with-gnome
 
 grep "/usr/share/locale" evolution-%{evo_base_version}.lang > translations.lang
+%if %{with_docs}
 grep -v "/usr/share/locale" evolution-%{evo_base_version}.lang > help.lang
+%endif
 
 %post
 /sbin/ldconfig
@@ -490,6 +415,8 @@ rm -rf $RPM_BUILD_ROOT
 # The main executable
 %{_bindir}/evolution
 
+%{_datadir}/appdata/evolution.appdata.xml
+
 # Desktop files:
 %{_datadir}/applications/evolution.desktop
 %{_sysconfdir}/xdg/autostart/evolution-alarm-notify.desktop
@@ -525,13 +452,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/evolution/%{evo_base_version}/modules/module-cal-config-webcal.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-calendar.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-composer-autosave.so
+%{_libdir}/evolution/%{evo_base_version}/modules/module-contact-photos.so
+%{_libdir}/evolution/%{evo_base_version}/modules/module-gravatar.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-itip-formatter.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-mail-config.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-mail.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-mailto-handler.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-mdn.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-offline-alert.so
-%{_libdir}/evolution/%{evo_base_version}/modules/module-online-accounts.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-prefer-plain.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-plugin-lib.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-plugin-manager.so
@@ -541,20 +469,16 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/evolution/%{evo_base_version}/modules/module-vcard-inline.so
 %{_libdir}/evolution/%{evo_base_version}/modules/module-web-inspector.so
 
-%if %{inline_audio_support}
-%{_libdir}/evolution/%{evo_base_version}/modules/module-audio-inline.so
-%endif
-
 # Shared libraries:
-%{_libdir}/evolution/%{evo_base_version}/libcomposer.so
+%{_libdir}/evolution/%{evo_base_version}/libevolution-mail-composer.so
 %{_libdir}/evolution/%{evo_base_version}/libeabutil.so
 %{_libdir}/evolution/%{evo_base_version}/libecontacteditor.so
 %{_libdir}/evolution/%{evo_base_version}/libecontactlisteditor.so
 %{_libdir}/evolution/%{evo_base_version}/libemail-engine.so
-%{_libdir}/evolution/%{evo_base_version}/libemformat.so
-%{_libdir}/evolution/%{evo_base_version}/libeshell.so
+%{_libdir}/evolution/%{evo_base_version}/libevolution-mail-formatter.so
+%{_libdir}/evolution/%{evo_base_version}/libevolution-shell.so
 %{_libdir}/evolution/%{evo_base_version}/libessmime.so
-%{_libdir}/evolution/%{evo_base_version}/libeutil.so
+%{_libdir}/evolution/%{evo_base_version}/libevolution-util.so
 %{_libdir}/evolution/%{evo_base_version}/libevolution-addressbook-importers.so
 %{_libdir}/evolution/%{evo_base_version}/libevolution-calendar.so
 %{_libdir}/evolution/%{evo_base_version}/libevolution-calendar-importers.so
@@ -606,9 +530,6 @@ rm -rf $RPM_BUILD_ROOT
 %{evo_plugin_dir}/org-gnome-mail-to-task.eplug
 %{evo_plugin_dir}/liborg-gnome-mail-to-task.so
 
-%{evo_plugin_dir}/org-gnome-mark-all-read.eplug
-%{evo_plugin_dir}/liborg-gnome-mark-all-read.so
-
 %{evo_plugin_dir}/org-gnome-prefer-plain.eplug
 %{evo_plugin_dir}/liborg-gnome-prefer-plain.so
 
@@ -630,26 +551,32 @@ rm -rf $RPM_BUILD_ROOT
 %{_includedir}/evolution-%{evo_base_version}
 %{_libdir}/pkgconfig/evolution-calendar-3.0.pc
 %{_libdir}/pkgconfig/evolution-mail-3.0.pc
-%{_libdir}/pkgconfig/evolution-plugin-3.0.pc
 %{_libdir}/pkgconfig/evolution-shell-3.0.pc
 %{_libdir}/pkgconfig/libemail-engine.pc
 
 %files devel-docs
 %defattr(-,root,root,-)
-%doc %{_datadir}/gtk-doc/html/libeshell
-%doc %{_datadir}/gtk-doc/html/libeutil
+%doc %{_datadir}/gtk-doc/html/evolution-mail-composer
+%doc %{_datadir}/gtk-doc/html/evolution-mail-engine
+%doc %{_datadir}/gtk-doc/html/evolution-mail-formatter
+%doc %{_datadir}/gtk-doc/html/evolution-shell
+%doc %{_datadir}/gtk-doc/html/evolution-util
 
+%if %{with_docs}
 %files help -f help.lang
 %defattr(-, root, root)
 %dir %{_datadir}/help/*/evolution
+%endif
 
 %files bogofilter
 %defattr(-, root, root)
 %{_libdir}/evolution/%{evo_base_version}/modules/module-bogofilter.so
+%{_datadir}/appdata/evolution-bogofilter.metainfo.xml
 
 %files spamassassin
 %defattr(-, root, root)
 %{_libdir}/evolution/%{evo_base_version}/modules/module-spamassassin.so
+%{_datadir}/appdata/evolution-spamassassin.metainfo.xml
 
 %files perl
 %defattr(-, root, root)
@@ -663,6 +590,58 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Wed Aug 19 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-15
+- Update patch for RH bug #1224758 (Parse attachments on demand, not on message open)
+
+* Fri Aug 14 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-14
+- Add patch for RH bug #1252792 (Crash in ect_dispose() on quit)
+
+* Tue Aug 11 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-13
+- Add patch for RH bug #1251846 ([ESpellEntry] Do not touch entry when its IM is in the preedit mode)
+
+* Mon Jul 27 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-12
+- Add patch for RH bug #1246511 (Reminder dialog sometimes doesn't identify URLs correctly)
+
+* Wed Jul 15 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-11
+- Update patch for RH bug #1226925 (e_client_cache_get_client_sync() gets stuck)
+
+* Wed Jul 08 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-10
+- Rebuild against updated libical and evolution-data-server
+
+* Wed Jul 08 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-9
+- Rebuild against updated libical and evolution-data-server
+
+* Tue Jun 16 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-8
+- Add patch for RH bug #1231196 (Use configured Date/Time format in Tasks/Memos tooltips)
+- Add patch for RH bug #1231201 (Distinguish events visually based on their accept status)
+
+* Mon Jun 08 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-7
+- Fix RH bug #1227223 (Disable help build when gtk-doc is disabled)
+- Add patch for RH bug #1177344 (Calendar event times not drawn with correct font)
+- Add patch for RH bug #1228699 (Fails to drag&drop contacts between address books)
+
+* Mon Jun 01 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-6
+- Add patch for RH bug #1226925 (e_client_cache_get_client_sync() gets stuck)
+
+* Fri May 29 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-5
+- Update patch for RH bug #1224758 (Parse attachments on demand, not on message open)
+
+* Tue May 26 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-4
+- Add patch for RH bug #1224758 (Parse attachments on demand, not on message open)
+
+* Fri May 22 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-3
+- Add patch to address some of the Coverity Scan issues
+- Add patch for RH bug #1214659 (Composer crash on close with shown Picture Gallery)
+
+* Thu May 14 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-2
+- Add patch for RH bug #1221523 (Update translations)
+
+* Mon May 04 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-1
+- Update to 3.12.11
+- Add patch for RH bug #1211583 (Skip Lookup button shown on subsequent new account stages)
+- Add patch for RH bug #1204357 (Suggest the best authentication method when creating new account)
+- Add patch for RH bug #1070842 (SVG images in HTML email are not displayed)
+
 * Mon Dec 08 2014 Milan Crha <mcrha@redhat.com> - 3.8.5-31
 - Add patch for RH bug #1002188 (Restart background processes after restore)
 - Add patch for RH bug #1170671 (Remove calendar events on its delete)
