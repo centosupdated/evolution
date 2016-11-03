@@ -30,7 +30,7 @@
 
 Name: evolution
 Version: 3.12.11
-Release: 15%{?dist}
+Release: 22%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -95,8 +95,33 @@ Patch17: evolution-3.12.11-spell-entry-preedit.patch
 # RH bug #1252792
 Patch18: evolution-3.12.11-crash-in-ect-dispose.patch
 
+# RH bug #1221523
+Patch19: evolution-3.12.11-translations2.patch
+
+# RH bug #1261737
+Patch20: evolution-3.12.11-filter-rules-scroll.patch
+
+# RH bug #1265613
+Patch21: evolution-3.12.11-calendar-task-datetime-fmt.patch
+
+# RH bug #1284563
+Patch22: evolution-3.12.11-gravatar-disable.patch
+
+# RH bug #1300358
+Patch23: evolution-3.12.11-itip-formatter-not-disable.patch
+
+# RH bug #1070749
+Patch24: evolution-3.12.11-initial-setup-mail-remote-folders.patch
+
+# RH bug #1320466
+Patch25: evolution-3.12.11-empty-send-receive.patch
+
+# RH bug #1347672
+Patch26: evolution-3.12.11-gala11yetableitem-row-count.patch
+
 ## Dependencies ###
 
+Requires: evolution-data-server >= 3.12.11-27
 Requires: gvfs
 Requires: gtkspell3
 Requires: highlight
@@ -106,6 +131,7 @@ Requires: highlight
 BuildRequires: autoconf >= 2.59
 BuildRequires: automake >= 1.9
 BuildRequires: desktop-file-utils
+BuildRequires: evolution-data-server-devel >= 3.12.11-27
 BuildRequires: gettext
 BuildRequires: gnome-common
 BuildRequires: gnome-doc-utils >= %{gnome_doc_utils_version}
@@ -265,6 +291,14 @@ This package contains the plugin to import Microsoft Personal Storage Table
 %patch16 -p1 -b .buffer-tagger-char-offset
 %patch17 -p1 -b .spell-entry-preedit
 %patch18 -p1 -b .crash-in-ect-dispose
+%patch19 -p1 -b .translations2
+%patch20 -p1 -b .filter-rules-scroll
+%patch21 -p1 -b .calendar-task-datetime-fmt
+%patch22 -p1 -b .gravatar-disable
+%patch23 -p1 -b .itip-formatter-not-disable
+%patch24 -p1 -b .initial-setup-mail-remote-folders
+%patch25 -p1 -b .empty-send-receive
+%patch26 -p1 -b .gala11yetableitem-row-count
 
 # Remove the welcome email from Novell
 for inbox in mail/default/*/Inbox; do
@@ -590,6 +624,32 @@ rm -rf $RPM_BUILD_ROOT
 %endif
 
 %changelog
+* Tue Aug 23 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-22
+- Update patch for RH bug #1261737 (Avoid vertical scrolling in the filtering rules editor dialog)
+
+* Thu Jun 23 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-21
+- Update patch for RH bug #1221523 (Update translations)
+
+* Wed Jun 22 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-20
+- Correct version check typo in Requires:
+
+* Mon Jun 20 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-19
+- Add patch for RH bug #1347672 (GalA11yETableItem can have stored incorrect row count sometimes)
+
+* Wed Mar 23 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-18
+- Add patch for RH bug #1320466 (Send/Receive dialog can be left opened with empty content)
+
+* Mon Mar 21 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-17
+- Update patch for RH bug #1284563 (Searches for user avatars on gravatar cannot be disabled)
+- Add patch for RH bug #1070749 ([IMAPx] Try to autodetect server folder variants for local folders and use them)
+
+* Thu Mar 17 2016 Milan Crha <mcrha@redhat.com> - 3.12.11-16
+- Add patch for RH bug #1221523 (Update translations)
+- Add patch for RH bug #1261737 (Avoid vertical scrolling in the filtering rules editor dialog)
+- Add patch for RH bug #1265613 (Use configured Date/Time format in Tasks/Memos Preview)
+- Add patch for RH bug #1284563 (Searches for user avatars on gravatar cannot be disabled)
+- Add patch for RH bug #1300358 (Do not let itip-formatter plugin disable)
+
 * Wed Aug 19 2015 Milan Crha <mcrha@redhat.com> - 3.12.11-15
 - Update patch for RH bug #1224758 (Parse attachments on demand, not on message open)
 
