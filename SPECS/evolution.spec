@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 6%{?dist}
+Release: 9%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -62,6 +62,15 @@ Patch03: evolution-3.28.5-extra-new-line-before-url.patch
 
 # RH bug #1634665
 Patch04: evolution-3.28.5-deselect-task-memo-list.patch
+
+# RH bug #1724232
+Patch05: evolution-3.28.5-help-contents-link.patch
+
+# RH bug #1724659
+Patch06: evolution-3.28.5-intltool-cache.patch
+
+# RH bug #1724984
+Patch07: evolution-3.28.5-crash-empty-attendee.patch
 
 ## Dependencies ###
 
@@ -237,6 +246,9 @@ the functionality of the installed %{name} package.
 %patch02 -p1 -b .mangled-deeper-html-quotes
 %patch03 -p1 -b .extra-new-line-before-url
 %patch04 -p1 -b .deselect-task-memo-list
+%patch05 -p1 -b .help-contents-link
+%patch06 -p1 -b .intltool-cache
+%patch07 -p1 -b .crash-empty-attendee
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -535,6 +547,15 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Fri Jun 28 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-9
+- Add patch for RH bug #1724984 ([ECompEditor] Ensure attendee changes stored before save)
+
+* Thu Jun 27 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-8
+- Add patch for RH bug #1724659 (Make sure intltool-merge cache is created only once)
+
+* Thu Jun 27 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-7
+- Add patch for RH bug #1724232 (Help Contents (F1) has a bad link to GNOME site)
+
 * Fri Oct 26 2018 Milan Crha <mcrha@redhat.com> - 3.28.5-6
 - Add BuildRequires/Requires for 'killall' binary (RH bug #1643481)
 
