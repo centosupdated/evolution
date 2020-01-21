@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 6%{?dist}
+Release: 12%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -62,6 +62,24 @@ Patch03: evolution-3.28.5-extra-new-line-before-url.patch
 
 # RH bug #1634665
 Patch04: evolution-3.28.5-deselect-task-memo-list.patch
+
+# RH bug #1724232
+Patch05: evolution-3.28.5-help-contents-link.patch
+
+# RH bug #1724659
+Patch06: evolution-3.28.5-intltool-cache.patch
+
+# RH bug #1724984
+Patch07: evolution-3.28.5-crash-empty-attendee.patch
+
+# RH bug #1764563
+Patch08: evolution-3.28.5-cve-2018-15587-reposition-signature-bar.patch
+
+# RH bug #1753220
+Patch09: evolution-3.28.5-gala11yetableitem-ref-child.patch
+
+# RH bug #1778799
+Patch10: evolution-3.28.5-mail-account-name-sync-in-wizard.patch
 
 ## Dependencies ###
 
@@ -237,6 +255,12 @@ the functionality of the installed %{name} package.
 %patch02 -p1 -b .mangled-deeper-html-quotes
 %patch03 -p1 -b .extra-new-line-before-url
 %patch04 -p1 -b .deselect-task-memo-list
+%patch05 -p1 -b .help-contents-link
+%patch06 -p1 -b .intltool-cache
+%patch07 -p1 -b .crash-empty-attendee
+%patch08 -p1 -b .cve-2018-15587-reposition-signature-bar
+%patch09 -p1 -b .gala11yetableitem-ref-child
+%patch10 -p1 -b .mail-account-name-sync-in-wizard
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -535,6 +559,25 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Tue Dec 03 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-12
+- Add patch for RH bug #1778799 (New Mail account wizard ignores email address change)
+
+* Thu Oct 24 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-11
+- Update patch for RH bug #1764563 (CVE-2018-15587: Reposition signature bar)
+
+* Wed Oct 23 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-10
+- Add patch for RH bug #1764563 (CVE-2018-15587: Reposition signature bar)
+- Add patch for RH bug #1753220 (GalA11yETableItem: Incorrect implementation of AtkObjectClass::ref_child())
+
+* Fri Jun 28 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-9
+- Add patch for RH bug #1724984 ([ECompEditor] Ensure attendee changes stored before save)
+
+* Thu Jun 27 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-8
+- Add patch for RH bug #1724659 (Make sure intltool-merge cache is created only once)
+
+* Thu Jun 27 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-7
+- Add patch for RH bug #1724232 (Help Contents (F1) has a bad link to GNOME site)
+
 * Fri Oct 26 2018 Milan Crha <mcrha@redhat.com> - 3.28.5-6
 - Add BuildRequires/Requires for 'killall' binary (RH bug #1643481)
 
