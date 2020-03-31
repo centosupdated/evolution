@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 5%{?dist}
+Release: 8%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -67,6 +67,12 @@ Patch05: evolution-3.28.5-task-memo-list-deselect.patch
 
 # RH bug #1686614
 Patch06: evolution-3.28.5-intltool-cache.patch
+
+# RH bug #1753122
+Patch07: evolution-3.28.5-gala11yetableitem-ref-child.patch
+
+# RH bug #1686408
+Patch08: evolution-3.28.5-cve-2018-15587-reposition-signature-bar.patch
 
 ## Dependencies ###
 
@@ -240,6 +246,8 @@ the functionality of the installed %{name} package.
 %patch04 -p1 -b .composer-extra-nl-url
 %patch05 -p1 -b .task-memo-list-deselect
 %patch06 -p1 -b .intltool-cache
+%patch07 -p1 -b .gala11yetableitem-ref-child
+%patch08 -p1 -b .cve-2018-15587-reposition-signature-bar
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -554,6 +562,15 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %endif
 
 %changelog
+* Thu Oct 24 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-8
+- Update patch for RH bug #1686408 (CVE-2018-15587: Reposition signature bar)
+
+* Wed Oct 23 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-7
+- Add patch for RH bug #1686408 (CVE-2018-15587: Reposition signature bar)
+
+* Wed Sep 18 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-6
+- Add patch for RH bug #1753122 (GalA11yETableItem: Incorrect implementation of AtkObjectClass::ref_child())
+
 * Fri Mar 08 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-5
 - Add patch for RH bug #1686614 (Make sure intltool-merge cache is created only once)
 
