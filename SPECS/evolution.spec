@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 9%{?dist}
+Release: 12%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -71,6 +71,15 @@ Patch06: evolution-3.28.5-intltool-cache.patch
 
 # RH bug #1724984
 Patch07: evolution-3.28.5-crash-empty-attendee.patch
+
+# RH bug #1764563
+Patch08: evolution-3.28.5-cve-2018-15587-reposition-signature-bar.patch
+
+# RH bug #1753220
+Patch09: evolution-3.28.5-gala11yetableitem-ref-child.patch
+
+# RH bug #1778799
+Patch10: evolution-3.28.5-mail-account-name-sync-in-wizard.patch
 
 ## Dependencies ###
 
@@ -249,6 +258,9 @@ the functionality of the installed %{name} package.
 %patch05 -p1 -b .help-contents-link
 %patch06 -p1 -b .intltool-cache
 %patch07 -p1 -b .crash-empty-attendee
+%patch08 -p1 -b .cve-2018-15587-reposition-signature-bar
+%patch09 -p1 -b .gala11yetableitem-ref-child
+%patch10 -p1 -b .mail-account-name-sync-in-wizard
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -547,6 +559,16 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Tue Dec 03 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-12
+- Add patch for RH bug #1778799 (New Mail account wizard ignores email address change)
+
+* Thu Oct 24 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-11
+- Update patch for RH bug #1764563 (CVE-2018-15587: Reposition signature bar)
+
+* Wed Oct 23 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-10
+- Add patch for RH bug #1764563 (CVE-2018-15587: Reposition signature bar)
+- Add patch for RH bug #1753220 (GalA11yETableItem: Incorrect implementation of AtkObjectClass::ref_child())
+
 * Fri Jun 28 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-9
 - Add patch for RH bug #1724984 ([ECompEditor] Ensure attendee changes stored before save)
 
