@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 12%{?dist}
+Release: 13%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -559,6 +559,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Fri May 15 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-13
+- Resolves: #1836165 (Cannot type the date of a meeting)
+
 * Tue Dec 03 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-12
 - Add patch for RH bug #1778799 (New Mail account wizard ignores email address change)
 
