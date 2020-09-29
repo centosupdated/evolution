@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 8%{?dist}
+Release: 10%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -73,6 +73,12 @@ Patch07: evolution-3.28.5-gala11yetableitem-ref-child.patch
 
 # RH bug #1686408
 Patch08: evolution-3.28.5-cve-2018-15587-reposition-signature-bar.patch
+
+# RH bug #1836153
+Patch09: evolution-3.28.5-crash-empty-attendee.patch
+
+# RH bug #1817144
+Patch10: evolution-3.28.5-webkitgtk-2.28.patch
 
 ## Dependencies ###
 
@@ -248,6 +254,8 @@ the functionality of the installed %{name} package.
 %patch06 -p1 -b .intltool-cache
 %patch07 -p1 -b .gala11yetableitem-ref-child
 %patch08 -p1 -b .cve-2018-15587-reposition-signature-bar
+%patch09 -p1 -b .crash-empty-attendee
+%patch10 -p1 -b .webkitgtk-2.28
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -562,6 +570,12 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %endif
 
 %changelog
+* Sun Jun 21 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-10
+- Related: #1817144 (Add a small patch to behave better with WebKitGTK 2.28)
+
+* Fri May 15 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-9
+- Resolves: #1836153 (Crash on meeting with empty attendee)
+
 * Thu Oct 24 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-8
 - Update patch for RH bug #1686408 (CVE-2018-15587: Reposition signature bar)
 
