@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 12%{?dist}
+Release: 14%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -80,6 +80,9 @@ Patch09: evolution-3.28.5-gala11yetableitem-ref-child.patch
 
 # RH bug #1778799
 Patch10: evolution-3.28.5-mail-account-name-sync-in-wizard.patch
+
+# RH bug #1817143
+Patch11: evolution-3.28.5-webkitgtk-2.28.patch
 
 ## Dependencies ###
 
@@ -261,6 +264,7 @@ the functionality of the installed %{name} package.
 %patch08 -p1 -b .cve-2018-15587-reposition-signature-bar
 %patch09 -p1 -b .gala11yetableitem-ref-child
 %patch10 -p1 -b .mail-account-name-sync-in-wizard
+%patch11 -p1 -b .webkitgtk-2.28
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -559,6 +563,12 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Thu Jun 11 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-14
+- Related: #1817143 (Add a small patch to behave better with WebKitGTK 2.28)
+
+* Fri May 15 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-13
+- Resolves: #1836165 (Cannot type the date of a meeting)
+
 * Tue Dec 03 2019 Milan Crha <mcrha@redhat.com> - 3.28.5-12
 - Add patch for RH bug #1778799 (New Mail account wizard ignores email address change)
 
