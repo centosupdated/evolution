@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 15%{?dist}
+Release: 16%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -86,6 +86,9 @@ Patch11: evolution-3.28.5-webkitgtk-2.28.patch
 
 # RH bug #1883619
 Patch12: evolution-3.28.5-ecalendaritem-settings.patch
+
+# RH bug #1902630
+Patch13: evolution-3.28.5-webkitgtk-2.30.patch
 
 ## Dependencies ###
 
@@ -269,6 +272,7 @@ the functionality of the installed %{name} package.
 %patch10 -p1 -b .mail-account-name-sync-in-wizard
 %patch11 -p1 -b .webkitgtk-2.28
 %patch12 -p1 -b .ecalendaritem-settings
+%patch13 -p1 -b .webkitgtk-2.30
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -567,6 +571,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Nov 30 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-16
+- Resolves: #1902630 (Crash on file drag into mail composer with WebKitGTK 2.30)
+
 * Wed Sep 30 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-15
 - Resolves: #1883619 (ECalendarItem: Settings loaded only when being shown)
 
