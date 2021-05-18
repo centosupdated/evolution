@@ -31,12 +31,15 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 16%{?dist}
+Release: 17%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
 Source: http://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
+
+# Approximate version number
+Provides: bundled(libgnomecanvas) = 2.30.0
 
 Obsoletes: anjal <= %{last_anjal_version}
 Obsoletes: libgal2 <= %{last_libgal2_version}
@@ -571,6 +574,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon May 17 2021 Milan Crha <mcrha@redhat.com> - 3.28.5-17
+- Resolves: #1961192 (Add missing bundled() Provides for libgnomecanvas)
+
 * Mon Nov 30 2020 Milan Crha <mcrha@redhat.com> - 3.28.5-16
 - Resolves: #1902630 (Crash on file drag into mail composer with WebKitGTK 2.30)
 
