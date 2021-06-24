@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 17%{?dist}
+Release: 18%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -92,6 +92,9 @@ Patch12: evolution-3.28.5-ecalendaritem-settings.patch
 
 # RH bug #1902630
 Patch13: evolution-3.28.5-webkitgtk-2.30.patch
+
+# RH bug #1972749
+Patch14: evolution-3.28.5-cmake-variable-name-comparison.patch
 
 ## Dependencies ###
 
@@ -276,6 +279,7 @@ the functionality of the installed %{name} package.
 %patch11 -p1 -b .webkitgtk-2.28
 %patch12 -p1 -b .ecalendaritem-settings
 %patch13 -p1 -b .webkitgtk-2.30
+%patch14 -p1 -b .cmake-variable-name-comparison
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -574,6 +578,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Wed Jun 16 2021 Milan Crha <mcrha@redhat.com> - 3.28.5-18
+- Resolves: #1972749 (PrintableOptions.cmake: Correct variable name comparison)
+
 * Mon May 17 2021 Milan Crha <mcrha@redhat.com> - 3.28.5-17
 - Resolves: #1961192 (Add missing bundled() Provides for libgnomecanvas)
 
