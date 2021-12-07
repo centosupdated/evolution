@@ -43,13 +43,16 @@
 
 Name: evolution
 Version: 3.40.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
 Source: http://download.gnome.org/sources/%{name}/3.40/%{name}-%{version}.tar.xz
 Source1: flatpak-evolution-fix-service-names.sh
 Source2: flatpak-evolution-wrapper.sh.in
+Source3: emoji.data
+
+Patch01: evolution-3.40.4-empty-emoji-picker.patch
 
 # Approximate version number
 Provides: bundled(libgnomecanvas) = 2.30.0
@@ -240,6 +243,8 @@ the functionality of the installed %{name} package.
 
 %prep
 %autosetup -p1 -S gendiff
+
+cp %{S:3} data/
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -563,6 +568,9 @@ grep -v "%{_datadir}/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Oct 11 2021 Milan Crha <mcrha@redhat.com> - 3.40.4-2
+- Resolves: #2012701 (Empty emoji picker with gtk3 3.24.30)
+
 * Fri Aug 13 2021 Milan Crha <mcrha@redhat.com> - 3.40.4-1
 - Related: #1992450 (Update to 3.40.4)
 
