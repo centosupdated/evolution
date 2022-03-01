@@ -43,7 +43,7 @@
 
 Name: evolution
 Version: 3.40.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
@@ -53,6 +53,7 @@ Source2: flatpak-evolution-wrapper.sh.in
 Source3: emoji.data
 
 Patch01: evolution-3.40.4-empty-emoji-picker.patch
+Patch02: evolution-3.40.4-comp-editor-timezone-reset.patch
 
 # Approximate version number
 Provides: bundled(libgnomecanvas) = 2.30.0
@@ -568,6 +569,9 @@ grep -v "%{_datadir}/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Feb 14 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-3
+- Resolves: #2054084 (ECompEditor: Timezone can be reset on component save)
+
 * Mon Oct 11 2021 Milan Crha <mcrha@redhat.com> - 3.40.4-2
 - Resolves: #2012701 (Empty emoji picker with gtk3 3.24.30)
 
