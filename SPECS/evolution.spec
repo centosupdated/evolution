@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 18%{?dist}
+Release: 20%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -95,6 +95,12 @@ Patch13: evolution-3.28.5-webkitgtk-2.30.patch
 
 # RH bug #1972749
 Patch14: evolution-3.28.5-cmake-variable-name-comparison.patch
+
+# RH bug #2126523
+Patch15: evolution-3.28.5-frame-flattenning.patch
+
+# RH bug #2127019
+Patch16: evolution-3.28.5-contacts-prefer-orig-value.patch
 
 ## Dependencies ###
 
@@ -280,6 +286,8 @@ the functionality of the installed %{name} package.
 %patch12 -p1 -b .ecalendaritem-settings
 %patch13 -p1 -b .webkitgtk-2.30
 %patch14 -p1 -b .cmake-variable-name-comparison
+%patch15 -p1 -b .frame-flattenning
+%patch16 -p1 -b .contacts-prefer-orig-value
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -578,6 +586,12 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Thu Sep 15 2022 Milan Crha <mcrha@redhat.com> - 3.28.5-20
+- Resolves: #2127019 (Contacts: Prefer original value only when filled on contact merge)
+
+* Wed Sep 14 2022 Milan Crha <mcrha@redhat.com> - 3.28.5-19
+- Resolves: #2126523 (Add patch to handle frame flattening change in WebKitGTK)
+
 * Wed Jun 16 2021 Milan Crha <mcrha@redhat.com> - 3.28.5-18
 - Resolves: #1972749 (PrintableOptions.cmake: Correct variable name comparison)
 
