@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 20%{?dist}
+Release: 21%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -101,6 +101,9 @@ Patch15: evolution-3.28.5-frame-flattenning.patch
 
 # RH bug #2127019
 Patch16: evolution-3.28.5-contacts-prefer-orig-value.patch
+
+# RH bug #2129702
+Patch17: evolution-3.28.5-new-button.patch
 
 ## Dependencies ###
 
@@ -288,6 +291,7 @@ the functionality of the installed %{name} package.
 %patch14 -p1 -b .cmake-variable-name-comparison
 %patch15 -p1 -b .frame-flattenning
 %patch16 -p1 -b .contacts-prefer-orig-value
+%patch17 -p1 -b .new-button
 
 # Remove the welcome email from Novell
 for inbox in src/mail/default/*/Inbox; do
@@ -586,6 +590,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Sep 26 2022 Milan Crha <mcrha@redhat.com> - 3.28.5-21
+- Resolves: #2129702 (EShellWindow: The 'New' menu is not filled after start)
+
 * Thu Sep 15 2022 Milan Crha <mcrha@redhat.com> - 3.28.5-20
 - Resolves: #2127019 (Contacts: Prefer original value only when filled on contact merge)
 
