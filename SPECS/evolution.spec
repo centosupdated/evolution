@@ -43,7 +43,7 @@
 
 Name: evolution
 Version: 3.40.4
-Release: 3%{?dist}
+Release: 6%{?dist}
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
@@ -54,6 +54,9 @@ Source3: emoji.data
 
 Patch01: evolution-3.40.4-empty-emoji-picker.patch
 Patch02: evolution-3.40.4-comp-editor-timezone-reset.patch
+Patch03: evolution-3.40.4-google-contacts-to-carddav.patch
+Patch04: webkitgtk-2.36.0-dark-theme.patch
+Patch05: webkitgtk-2.36.0-disable-hw-accel.patch
 
 # Approximate version number
 Provides: bundled(libgnomecanvas) = 2.30.0
@@ -569,6 +572,16 @@ grep -v "%{_datadir}/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Mon Apr 25 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-6
+- Resolves: #2078369 (Disable hardware acceleration for WebKitGTK)
+
+* Fri Apr 08 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-5
+- Related: #2071056 (Update zh_CN and ja translations in the patch)
+
+* Tue Apr 05 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-4
+- Resolves: #2071056 (Addressbook: Switch from GData Contacts API to CardDAV API for Google books)
+- Resolves: #2071742 (Add patch to use correct colors in mail preview with webkit2gtk3 2.36.x)
+
 * Mon Feb 14 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-3
 - Resolves: #2054084 (ECompEditor: Timezone can be reset on component save)
 
