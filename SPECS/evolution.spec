@@ -31,7 +31,7 @@
 
 Name: evolution
 Version: 3.28.5
-Release: 21%{?dist}
+Release: 22%{?dist}
 Group: Applications/Productivity
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
@@ -590,6 +590,9 @@ grep -v "/usr/share/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Wed Jan 04 2023 Milan Crha <mcrha@redhat.com> - 3.28.5-22
+- Resolves: #2126523 (Update patch to handle frame flattening change in WebKitGTK)
+
 * Mon Sep 26 2022 Milan Crha <mcrha@redhat.com> - 3.28.5-21
 - Resolves: #2129702 (EShellWindow: The 'New' menu is not filled after start)
 
