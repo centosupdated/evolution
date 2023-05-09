@@ -43,7 +43,7 @@
 
 Name: evolution
 Version: 3.40.4
-Release: 6%{?dist}
+Release: 9%{?dist}
 Summary: Mail and calendar client for GNOME
 License: GPLv2+ and GFDL
 URL: https://wiki.gnome.org/Apps/Evolution
@@ -57,6 +57,8 @@ Patch02: evolution-3.40.4-comp-editor-timezone-reset.patch
 Patch03: evolution-3.40.4-google-contacts-to-carddav.patch
 Patch04: webkitgtk-2.36.0-dark-theme.patch
 Patch05: webkitgtk-2.36.0-disable-hw-accel.patch
+Patch06: evolution-3.40.4-frame-flattenning.patch
+Patch07: evolution-3.40.4-new-button.patch
 
 # Approximate version number
 Provides: bundled(libgnomecanvas) = 2.30.0
@@ -159,7 +161,7 @@ personal information-management tool.
 Summary: Development files for building against %{name}
 Requires: %{name} = %{version}-%{release}
 Requires: pkgconfig(camel-1.2) >= %{eds_version}
-Requires: pkgconfig(enchant)
+Requires: pkgconfig(enchant-2)
 Requires: pkgconfig(gtk+-3.0) >= %{gtk3_version}
 Requires: pkgconfig(gspell-1)
 Requires: pkgconfig(gweather-3.0) >= %{libgweather_version}
@@ -572,6 +574,16 @@ grep -v "%{_datadir}/locale" evolution.lang > help.lang
 %endif
 
 %changelog
+* Tue Jan 03 2023 Milan Crha <mcrha@redhat.com> - 3.40.4-9
+- Resolves: #2126524 (Update patch to handle frame flattening change in WebKitGTK)
+
+* Mon Sep 26 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-8
+- Resolves: #2129703 (EShellWindow: The 'New' menu is not filled after start)
+- Correct Requires for the 'devel' subpackage to enchant-2
+
+* Wed Sep 14 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-7
+- Resolves: #2126524 (Add patch to handle frame flattening change in WebKitGTK)
+
 * Mon Apr 25 2022 Milan Crha <mcrha@redhat.com> - 3.40.4-6
 - Resolves: #2078369 (Disable hardware acceleration for WebKitGTK)
 
